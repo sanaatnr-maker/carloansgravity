@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Premium Car Loan Calculator</title>
+    <meta name="description"
+        content="Calculate your car loan payments with our premium interactive tool. Discover principal and interest breakdowns instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+    <main class="calculator-container">
+        <header class="calc-header">
+            <h1>Aura</h1>
+            <p>Bespoke Auto Financing Calculator</p>
+        </header>
+
+        <div class="calc-content">
+            <!-- Inputs Section -->
+            <section class="input-section">
+                <!-- Vehicle Price -->
+                <div class="input-group">
+                    <div class="input-header">
+                        <label for="price">Vehicle Price</label>
+                        <div class="value-display" id="price-display">$50,000</div>
+                    </div>
+                    <input type="range" id="price" min="5000" max="250000" step="1000" value="50000">
+                    <div class="range-labels">
+                        <span>$5K</span>
+                        <span>$250K+</span>
+                    </div>
+                </div>
+
+                <!-- Down Payment -->
+                <div class="input-group">
+                    <div class="input-header">
+                        <label for="down-payment">Down Payment</label>
+                        <div class="value-display" id="dp-display">$10,000</div>
+                    </div>
+                    <input type="range" id="down-payment" min="0" max="100000" step="500" value="10000">
+                    <div class="range-labels">
+                        <span>$0</span>
+                        <span id="max-dp-label">$100K</span>
+                    </div>
+                </div>
+
+                <!-- Interest Rate -->
+                <div class="input-group">
+                    <div class="input-header">
+                        <label for="interest-rate">Interest Rate (APR)</label>
+                        <div class="value-display" id="apr-display">4.5%</div>
+                    </div>
+                    <input type="range" id="interest-rate" min="0.1" max="25" step="0.1" value="4.5">
+                    <div class="range-labels">
+                        <span>0.1%</span>
+                        <span>25%</span>
+                    </div>
+                </div>
+
+                <!-- Loan Term -->
+                <div class="input-term-group">
+                    <label>Loan Term</label>
+                    <div class="term-options" id="term-options">
+                        <button class="term-btn" data-months="36">36m</button>
+                        <button class="term-btn" data-months="48">48m</button>
+                        <button class="term-btn active" data-months="60">60m</button>
+                        <button class="term-btn" data-months="72">72m</button>
+                        <button class="term-btn" data-months="84">84m</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="results-card">
+                    <div class="monthly-payment">
+                        <h3>Estimated Monthly Payment</h3>
+                        <div class="payment-amount" id="monthly-payment">$745</div>
+                    </div>
+
+                    <div class="visual-diagram-container">
+                        <canvas id="loanChart"></canvas>
+                        <div class="chart-center-text" id="total-loan-text">$40,000</div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Principal Amount</span>
+                            <span class="detail-value" id="principal-amount">$40,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total Interest</span>
+                            <span class="detail-value highlight" id="total-interest">$4,743</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total Cost</span>
+                            <span class="detail-value" id="total-cost">$44,743</span>
+                        </div>
+                    </div>
+
+                    <button class="cta-button">Apply for Pre-Approval <span class="arrow">→</span></button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <article class="seo-content">
+        <div class="seo-container">
+            <h2>Premium Car Loan Calculator: Plan Your Auto Financing</h2>
+            <p>Understanding your potential monthly car payments is the essential first step toward acquiring your dream
+                vehicle. Our bespoke <strong>car loan calculator</strong> is engineered to provide precise, transparent,
+                and luxury-tier insights into your auto financing options. Whether you are exploring luxury sedans or
+                premium SUVs, our interactive tool helps you visualize your financial commitment.</p>
+
+            <h3>How to Use Our Auto Loan Calculator</h3>
+            <p>Gaining clarity on your automotive investment is effortless with our intuitive interface. Simply adjust
+                the sliders to match your financial scenario:</p>
+            <ul>
+                <li><strong>Vehicle Price:</strong> Enter the total purchasing cost of the vehicle you desire.</li>
+                <li><strong>Down Payment:</strong> Specify the initial amount you plan to pay upfront. A higher down
+                    payment reduces your overall loan principal and monthly obligations.</li>
+                <li><strong>Interest Rate (APR):</strong> Input the Annual Percentage Rate offered by your lender. This
+                    critical factor determines the total cost of your auto loan.</li>
+                <li><strong>Loan Term:</strong> Select your preferred repayment duration, typically ranging from 36 to
+                    84 months. Extended terms lower monthly payments but may accrue more total interest.</li>
+            </ul>
+
+            <h3>Visualize Your Payment Breakdown</h3>
+            <p>What sets our premium <strong>auto financing calculator</strong> apart is the instant, dynamic
+                visualization of your principal versus total interest. By analyzing the breakdown in real-time, you can
+                make informed, confident decisions about your financing strategy. Start planning your automotive future
+                today by adjusting the variables to uncover your exact estimated monthly payment and total cost of
+                ownership.</p>
+        </div>
+    </article>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
